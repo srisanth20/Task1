@@ -1,0 +1,436 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>T. Srisanth — Portfolio</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@600;700;800&family=Nunito:wght@400;600;700&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --bg: #EAF2FF;
+    --sky: #BFDCFF;
+    --sky-deep: #3E82F0;
+    --indigo: #CFE1FF;
+    --indigo-deep: #2E6FE0;
+    --teal: #BFDCFF;
+    --teal-deep: #3E82F0;
+    --navy: #CFE1FF;
+    --navy-deep: #1E4FC0;
+    --ink: #16294D;
+    --ink-soft: #4A6693;
+    --white: #FFFFFF;
+    --radius: 24px;
+  }
+
+  *{ box-sizing:border-box; margin:0; padding:0; }
+  html{ scroll-behavior:smooth; }
+
+  body{
+    background:var(--bg);
+    color:var(--ink);
+    font-family:'Nunito', sans-serif;
+    line-height:1.65;
+    overflow-x:hidden;
+  }
+
+  h1,h2,h3{
+    font-family:'Poppins', sans-serif;
+    color:var(--ink);
+  }
+
+  a{ color:var(--ink); text-decoration:none; }
+  img{ max-width:100%; display:block; }
+
+  :focus-visible{
+    outline:3px solid var(--sky-deep);
+    outline-offset:3px;
+    border-radius:6px;
+  }
+
+  .wrap{
+    max-width:1040px;
+    margin:0 auto;
+    padding:0 24px;
+    position:relative;
+  }
+
+  .blob{
+    position:absolute;
+    border-radius:50%;
+    filter:blur(2px);
+    opacity:0.65;
+    z-index:0;
+  }
+
+  header.hero{
+    position:relative;
+    padding:72px 0 90px;
+    overflow:hidden;
+    background:linear-gradient(180deg, #E4F0FF 0%, #EFF6FF 100%);
+  }
+  header.hero .blob.b1{ width:260px; height:260px; background:var(--sky); top:-80px; right:-60px; }
+  header.hero .blob.b2{ width:180px; height:180px; background:var(--indigo); bottom:-40px; left:-40px; }
+  header.hero .blob.b3{ width:120px; height:120px; background:var(--teal); top:60px; left:38%; opacity:0.5; }
+
+  .hero-inner{
+    position:relative;
+    z-index:1;
+    text-align:center;
+  }
+  .avatar-ring{
+    width:120px; height:120px;
+    margin:0 auto 24px;
+    border-radius:50%;
+    background:linear-gradient(135deg, var(--navy-deep), var(--sky-deep), var(--indigo-deep));
+    padding:5px;
+  }
+  .avatar-ring img{
+    width:100%; height:100%;
+    border-radius:50%;
+    object-fit:cover;
+    border:4px solid var(--white);
+  }
+  .hero-inner h1{
+    font-size:clamp(32px,5.5vw,48px);
+    font-weight:800;
+    margin-bottom:12px;
+  }
+  .hero-inner h1 .accent{
+    background:linear-gradient(90deg, #1E5FE0, #4FA8FF);
+    -webkit-background-clip:text;
+    background-clip:text;
+    color:transparent;
+  }
+  .hero-inner p.tagline{
+    max-width:440px;
+    margin:0 auto 28px;
+    color:var(--ink-soft);
+    font-size:16px;
+  }
+  nav.hero-nav{
+    display:flex;
+    flex-wrap:wrap;
+    justify-content:center;
+    gap:10px;
+  }
+  nav.hero-nav a{
+    background:var(--white);
+    padding:9px 20px;
+    border-radius:999px;
+    font-weight:700;
+    font-size:14px;
+    box-shadow:0 4px 14px rgba(40,100,200,0.18);
+    transition:transform .18s ease, box-shadow .18s ease;
+  }
+  nav.hero-nav a:hover{
+    transform:translateY(-3px);
+    box-shadow:0 8px 20px rgba(40,100,200,0.28);
+  }
+
+  section{ padding:64px 0; position:relative; }
+  .section-head{ text-align:center; margin-bottom:40px; }
+  .eyebrow{
+    display:inline-block;
+    font-weight:700;
+    font-size:12px;
+    letter-spacing:0.14em;
+    text-transform:uppercase;
+    padding:6px 16px;
+    border-radius:999px;
+    margin-bottom:12px;
+  }
+  .section-head h2{ font-size:clamp(24px,4vw,32px); font-weight:800; }
+
+  #about{ background:var(--sky); border-radius:var(--radius); }
+  #about .eyebrow{ background:var(--white); color:#1E5FE0; }
+  .about-grid{
+    display:grid;
+    grid-template-columns: 220px 1fr;
+    gap:40px;
+    align-items:center;
+  }
+  .about-photo{
+    border-radius:28px;
+    overflow:hidden;
+    aspect-ratio:1/1;
+    box-shadow:0 12px 30px rgba(30,95,220,0.25);
+    border:6px solid var(--white);
+  }
+  .about-photo img{ width:100%; height:100%; object-fit:cover; }
+  .about-bio p{ margin-bottom:14px; font-size:15.5px; }
+  .about-bio p:last-child{ margin-bottom:0; }
+
+  #skills .eyebrow{ background:var(--navy-deep); color:#FFFFFF; }
+  .skills-cloud{
+    display:flex;
+    flex-wrap:wrap;
+    justify-content:center;
+    gap:12px;
+    max-width:680px;
+    margin:0 auto;
+  }
+  .skill-pill{
+    background:var(--white);
+    padding:10px 20px;
+    border-radius:999px;
+    font-weight:700;
+    font-size:14px;
+    box-shadow:0 4px 14px rgba(30,95,220,0.18);
+    border:2px solid var(--sky-deep);
+  }
+  .skill-pill:nth-child(3n+1){ border-color:var(--indigo-deep); }
+  .skill-pill:nth-child(3n+2){ border-color:var(--navy-deep); }
+  .skill-pill:nth-child(3n){ border-color:var(--teal-deep); }
+
+  #projects .eyebrow{ background:var(--navy-deep); color:#FFFFFF; }
+  .project-grid{
+    display:grid;
+    grid-template-columns:repeat(auto-fit,minmax(260px,1fr));
+    gap:26px;
+  }
+  .project-card{
+    background:var(--white);
+    border-radius:22px;
+    overflow:hidden;
+    box-shadow:0 8px 24px rgba(30,95,220,0.16);
+    transition:transform .2s ease, box-shadow .2s ease;
+    display:flex;
+    flex-direction:column;
+  }
+  .project-card:hover{
+    transform:translateY(-6px);
+    box-shadow:0 16px 32px rgba(30,95,220,0.26);
+  }
+  .project-thumb{ aspect-ratio:16/10; overflow:hidden; }
+  .project-thumb img{ width:100%; height:100%; object-fit:cover; }
+  .project-body{ padding:20px 22px 24px; flex:1; display:flex; flex-direction:column; }
+  .project-body h3{ font-size:18px; margin-bottom:8px; }
+  .project-body p{ font-size:14px; color:var(--ink-soft); margin-bottom:16px; flex:1; }
+  .project-links a{
+    font-weight:700; font-size:13px;
+    margin-right:16px;
+    color:#1E5FE0;
+  }
+
+  #resume{ background:var(--indigo); border-radius:var(--radius); text-align:center; }
+  #resume .eyebrow{ background:var(--white); color:#1E5FE0; }
+  #resume p{ max-width:420px; margin:0 auto 24px; color:var(--ink-soft); }
+  .btn{
+    display:inline-block;
+    background:linear-gradient(90deg,#1E5FE0,#4FA8FF);
+    color:var(--white);
+    padding:14px 32px;
+    border-radius:999px;
+    font-weight:700;
+    font-size:14px;
+    box-shadow:0 8px 22px rgba(30,95,220,0.35);
+    transition:transform .18s ease;
+  }
+  .btn:hover{ transform:translateY(-3px); }
+
+  #contact .eyebrow{ background:var(--sky-deep); color:#0B3E8F; }
+  .contact-grid{
+    display:grid;
+    grid-template-columns:repeat(auto-fit,minmax(220px,1fr));
+    gap:16px;
+    max-width:520px;
+    margin:0 auto;
+  }
+  .contact-card{
+    background:var(--white);
+    border-radius:18px;
+    padding:18px 20px;
+    box-shadow:0 6px 18px rgba(30,95,220,0.16);
+    text-align:center;
+  }
+  .contact-card .label{
+    display:block;
+    font-size:11px;
+    letter-spacing:0.1em;
+    text-transform:uppercase;
+    color:var(--ink-soft);
+    margin-bottom:6px;
+    font-weight:700;
+  }
+  .contact-card a, .contact-card span{ font-weight:700; font-size:15px; color:#1E5FE0; }
+
+  footer{
+    text-align:center;
+    padding:40px 0 60px;
+    font-size:13px;
+    color:var(--ink-soft);
+  }
+  footer a{ color:var(--ink-soft); font-weight:700; }
+
+  @media (max-width:640px){
+    .about-grid{ grid-template-columns:1fr; text-align:center; }
+    .about-photo{ width:160px; margin:0 auto; }
+  }
+
+  @media (prefers-reduced-motion: reduce){
+    html{ scroll-behavior:auto; }
+    .project-card, .btn, nav.hero-nav a{ transition:none; }
+  }
+</style>
+</head>
+<body>
+
+<header class="hero">
+  <span class="blob b1"></span>
+  <span class="blob b2"></span>
+  <span class="blob b3"></span>
+  <div class="wrap hero-inner">
+    <div class="avatar-ring">
+      <img src="https://placehold.co/200x200/CFE6FF/1E5FE0?text=TS">
+    </div>
+    <h1>Hi, I'm <span class="accent">T. Srisanth</span></h1>
+    <p class="tagline">Computer Science &amp; Engineering student building responsive, user-friendly web apps and efficient digital solutions.</p>
+    <nav class="hero-nav">
+      <a href="#about">About</a>
+      <a href="#skills">Skills</a>
+      <a href="#projects">Projects</a>
+      <a href="#resume">Resume</a>
+      <a href="#contact">Contact</a>
+    </nav>
+  </div>
+</header>
+
+<main class="wrap" style="display:flex; flex-direction:column; gap:28px;">
+
+  <section id="about">
+    <div style="padding:56px clamp(20px,5vw,64px);">
+      <div class="section-head" style="text-align:left; margin-bottom:32px;">
+        <span class="eyebrow">Who I Am</span>
+      </div>
+      <div class="about-grid">
+        <div class="about-photo">
+          <img src="https://placehold.co/400x400/6C93FF/FFFFFF?text=Photo">
+        </div>
+        <div class="about-bio">
+          <h2 style="margin-bottom:14px;">A little about me</h2>
+          <p>Passionate Computer Science and Engineering student with strong skills in Java, Python, Spring Boot, HTML, CSS, JavaScript, and MySQL.</p>
+          <p>Eager to learn new technologies, solve real-world problems, and build innovative software solutions while contributing effectively in a collaborative team environment.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section id="skills">
+    <div class="section-head">
+      <span class="eyebrow">What I Work With</span>
+      <h2>Skills &amp; Expertise</h2>
+    </div>
+    <div class="skills-cloud">
+      <span class="skill-pill">HTML5</span>
+      <span class="skill-pill">CSS</span>
+      <span class="skill-pill">Bootstrap</span>
+      <span class="skill-pill">JavaScript</span>
+      <span class="skill-pill">Java</span>
+      <span class="skill-pill">Python</span>
+      <span class="skill-pill">Spring Boot</span>
+      <span class="skill-pill">Hibernate</span>
+      <span class="skill-pill">PHP</span>
+      <span class="skill-pill">MySQL Database</span>
+      <span class="skill-pill">H2 Database</span>
+    </div>
+  </section>
+
+  <section id="projects">
+    <div class="section-head">
+      <span class="eyebrow">Selected Work</span>
+      <h2>Projects</h2>
+    </div>
+    <div class="project-grid">
+
+      <article class="project-card">
+        <div class="project-thumb">
+          <img src="https://placehold.co/500x312/CFE6FF/1E5FE0?text=Sentiment+Analysis">
+        </div>
+        <div class="project-body">
+          <h3>Review Sentiment Analysis</h3>
+          <p>Classifies user reviews as positive, negative, or neutral to surface feedback trends.</p>
+        </div>
+      </article>
+
+      <article class="project-card">
+        <div class="project-thumb">
+          <img src="https://placehold.co/500x312/DCE8FF/1E5FE0?text=Calculator">
+        </div>
+        <div class="project-body">
+          <h3>Scientific Calculator</h3>
+          <p>A calculator supporting advanced mathematical functions beyond basic arithmetic.</p>
+        </div>
+      </article>
+
+      <article class="project-card">
+        <div class="project-thumb">
+          <img src="https://placehold.co/500x312/D6ECFF/0B3E8F?text=Library+System">
+        </div>
+        <div class="project-body">
+          <h3>Student Library Management</h3>
+          <p>Manages book inventory, student records, and lending workflows for a library, built with Spring Boot and MySQL.</p>
+        </div>
+      </article>
+
+      <article class="project-card">
+        <div class="project-thumb">
+          <img src="https://placehold.co/500x312/D3E4FF/0B3E8F?text=Gold+Tax">
+        </div>
+        <div class="project-body">
+          <h3>Gold Tax Converter</h3>
+          <p>Calculates applicable tax on gold transactions based on weight and purity.</p>
+        </div>
+      </article>
+
+      <article class="project-card">
+        <div class="project-thumb">
+          <img src="https://placehold.co/500x312/6C93FF/FFFFFF?text=CGPA">
+        </div>
+        <div class="project-body">
+          <h3>CGPA Calculator</h3>
+          <p>Computes cumulative GPA from subject-wise grades and credit hours.</p>
+        </div>
+      </article>
+
+    </div>
+  </section>
+
+  <section id="resume">
+    <div style="padding:56px 24px;">
+      <span class="eyebrow">Full Details</span>
+      <h2 style="margin-bottom:14px;">Resume</h2>
+      <p>Download a full copy of my resume for a detailed look at my skills, projects, and contact details.</p>
+      <a class="btn" href="resume.pdf" download>Download PDF</a>
+    </div>
+  </section>
+
+  <section id="contact">
+    <div class="section-head">
+      <span class="eyebrow">Get In Touch</span>
+      <h2>Contact</h2>
+    </div>
+    <div class="contact-grid">
+      <div class="contact-card">
+        <span class="label">Email</span>
+        <a href="mailto:Srisanth2006@gmail.com">Srisanth2006@gmail.com</a>
+      </div>
+      <div class="contact-card">
+        <span class="label">Phone</span>
+        <a href="tel:+917448311971">+91 74483 11971</a>
+      </div>
+      <div class="contact-card">
+        <span class="label">LinkedIn</span>
+        <a href="https://www.linkedin.com/in/srisanth-t-1a98b3378" target="_blank" rel="noopener">linkedin.com/in/srisanth-t</a>
+      </div>
+    </div>
+  </section>
+
+</main>
+
+<footer>
+  <p>© 2026 T. Srisanth. All rights reserved. · <a href="#about">Back to top</a></p>
+</footer>
+
+</body>
+</html>
